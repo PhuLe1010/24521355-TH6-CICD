@@ -22,11 +22,11 @@ test('Từ chối 101 ký tự, cho phép sửa thành 100', async ({page}) => {
   await expect(page.getByRole('listitem')).toHaveCount(1)
 })
 
-test('Gi? tr?ng th?i ho?n th?nh sau khi t?i l?i', async ({page}) => {
-  await add(page, '??c ??')
-  const box = page.getByRole('checkbox', {name:'??c ??'})
+test('Giữ trạng thái hoàn thành sau khi tải lại', async ({page}) => {
+  await add(page, 'Đọc đề')
+  const box = page.getByRole('checkbox', {name:'Đọc đề'})
   await box.check()
-  await expect(page.getByText('C?n 0 vi?c')).toBeVisible()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
   await page.reload()
   await expect(box).toBeChecked()
 })

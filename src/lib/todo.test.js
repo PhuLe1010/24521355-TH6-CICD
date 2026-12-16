@@ -15,8 +15,8 @@ it('Chỉ đếm công việc chưa hoàn thành', () => {
   expect(countRemaining([createTask('Đọc'), {done: true}])).toBe(1)
 })
 
-it('??o tr?ng th?i ??ng ID, kh?ng s?a d? li?u ban ??u', () => {
-  const original = [createTask('??c', 1), createTask('??c', 2)]
+it('Đảo trạng thái đúng ID, không sửa dữ liệu ban đầu', () => {
+  const original = [createTask('Đọc', 1), createTask('Đọc', 2)]
   const result = toggleTask(original, 2)
   expect(result.map(t => t.done)).toEqual([false, true])
   expect(original[1].done).toBe(false)
