@@ -9,3 +9,7 @@ export function createTask(title, id = 1) {
 export function countRemaining(tasks) {
   return tasks.filter(task => !task.done).length
 }
+
+export function toggleTask(tasks, id) {
+  return tasks.map(task => task.id === id ? { ...task, done: !task.done } : task)
+}

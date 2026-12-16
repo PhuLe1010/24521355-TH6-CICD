@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createTask, countRemaining } from './todo'
+import { createTask, countRemaining, toggleTask } from './todo'
 
 it.each(['', '   ', 'a'.repeat(101)])('Từ chối tên không hợp lệ, mẫu %#', title => {
   expect(() => createTask(title)).toThrow(/1 đến 100/)
@@ -13,4 +13,12 @@ it.each([1, 100])('Chấp nhận %i ký tự sau khi bỏ khoảng trắng', len
 it('Chỉ đếm công việc chưa hoàn thành', () => {
   expect(countRemaining([])).toBe(0)
   expect(countRemaining([createTask('Đọc'), {done: true}])).toBe(1)
+})
+
+it('Đảo trạng thái đúng ID, không sửa dữ liệu ban đầu', () => {
+  const original = [createTask('Đọc', 1), createTask('Đọc', 2)]
+  const result = toggleTask(original, 2)
+  expect(result.map(t => t.done)).toEqual([false, true])
+  expect(original[1].done).toBe(false)
+  expect(toggleTask(result, 2)).toEqual(original)
 })

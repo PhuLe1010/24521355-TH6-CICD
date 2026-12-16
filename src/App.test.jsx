@@ -26,3 +26,14 @@ it.each(['   ', 'x'.repeat(101)])('Báo lỗi và giữ danh sách rỗng, mẫu
   expect(screen.queryByRole('listitem')).toBeNull()
   expect(localStorage.getItem('todos')).toBe('[]')
 })
+
+it('Đánh dấu xong rồi mở lại', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await add(user, 'Đọc sách')
+  const box = screen.getByRole('checkbox', { name: 'Đọc sách' })
+  await user.click(box)
+  expect(screen.getByText('Còn 0 việc')).toBeVisible()
+  await user.click(box)
+  expect(screen.getByText('Còn 1 việc')).toBeVisible()
+})
