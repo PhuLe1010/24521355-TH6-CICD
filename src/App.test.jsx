@@ -26,3 +26,14 @@ it.each(['   ', 'x'.repeat(101)])('Báo lỗi và giữ danh sách rỗng, mẫu
   expect(screen.queryByRole('listitem')).toBeNull()
   expect(localStorage.getItem('todos')).toBe('[]')
 })
+
+it('??nh d?u xong r?i m? l?i', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await add(user, '??c s?ch')
+  const box = screen.getByRole('checkbox', { name: '??c s?ch' })
+  await user.click(box)
+  expect(screen.getByText('C?n 0 vi?c')).toBeVisible()
+  await user.click(box)
+  expect(screen.getByText('C?n 1 vi?c')).toBeVisible()
+})
