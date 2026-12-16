@@ -30,3 +30,11 @@ test('Giữ trạng thái hoàn thành sau khi tải lại', async ({page}) => {
   await page.reload()
   await expect(box).toBeChecked()
 })
+
+test('Xóa việc rồi tải lại', async ({page}) => {
+  await add(page, 'Bản nháp')
+  await page.getByRole('button', {name:'Xóa'}).click()
+  await expect(page.getByRole('listitem')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('listitem')).toHaveCount(0)
+})

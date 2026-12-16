@@ -37,3 +37,12 @@ it('Đánh dấu xong rồi mở lại', async () => {
   await user.click(box)
   expect(screen.getByText('Còn 1 việc')).toBeVisible()
 })
+
+it('Xóa việc khỏi màn hình và bộ nhớ', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await add(user, 'Ôn tập')
+  await user.click(screen.getByRole('button', {name: 'Xóa'}))
+  expect(screen.queryByText('Ôn tập')).toBeNull()
+  expect(localStorage.getItem('todos')).toBe('[]')
+})

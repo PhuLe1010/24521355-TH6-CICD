@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { createTask, countRemaining, toggleTask } from './lib/todo'
+import { createTask, countRemaining, toggleTask, removeTask } from './lib/todo'
 import { loadTasks, saveTasks } from './lib/storage'
 
 export default function App() {
@@ -44,6 +44,7 @@ export default function App() {
                 onChange={() => setTasks(list => toggleTask(list, task.id))} />
               <span>{task.title}</span>
             </label>
+            <button onClick={() => setTasks(list => removeTask(list, task.id))}>Xóa</button>
           </li>
         ))}
       </ul>

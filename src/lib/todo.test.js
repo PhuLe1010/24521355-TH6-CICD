@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createTask, countRemaining, toggleTask } from './todo'
+import { createTask, countRemaining, toggleTask, removeTask } from './todo'
 
 it.each(['', '   ', 'a'.repeat(101)])('Từ chối tên không hợp lệ, mẫu %#', title => {
   expect(() => createTask(title)).toThrow(/1 đến 100/)
@@ -21,4 +21,10 @@ it('Đảo trạng thái đúng ID, không sửa dữ liệu ban đầu', () => 
   expect(result.map(t => t.done)).toEqual([false, true])
   expect(original[1].done).toBe(false)
   expect(toggleTask(result, 2)).toEqual(original)
+})
+
+it('Xóa đúng một việc khi tên trùng nhau', () => {
+  const list = [createTask('Đọc', 1), createTask('Đọc', 2)]
+  expect(removeTask(list, 1)).toEqual([list[1]])
+  expect(list).toHaveLength(2)
 })
