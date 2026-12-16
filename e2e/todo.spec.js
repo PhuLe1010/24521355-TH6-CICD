@@ -67,3 +67,8 @@ test('Công việc cá nhân lưu ngày tạo và trạng thái của AI OralChe
   expect(task.is_done).toBe(true)
   expect(Number.isFinite(Date.parse(task.created_at))).toBe(true)
 })
+
+test('Tiêu đề bản mới hiển thị trên tab và trang', async ({page}) => {
+  await expect(page).toHaveTitle('Việc hôm nay')
+  await expect(page.getByRole('heading', {name:'Việc hôm nay'})).toBeVisible()
+})

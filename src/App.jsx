@@ -40,7 +40,7 @@ export default function App() {
       </header>
       <main>
         <div className="eyebrow"><Icon name="book" /> Công việc cá nhân</div>
-        <h1>Danh sách công việc</h1>
+        <h1>Việc hôm nay</h1>
         <form onSubmit={handleAddTask}>
           <label htmlFor="new-task-input">Tên công việc</label>
           <div className="entry">
