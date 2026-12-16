@@ -46,3 +46,14 @@ it('Xóa việc khỏi màn hình và bộ nhớ', async () => {
   expect(screen.queryByText('Ôn tập')).toBeNull()
   expect(localStorage.getItem('todos')).toBe('[]')
 })
+
+it('Bộ đếm vẫn tính trên toàn danh sách khi lọc', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await add(user, 'Đọc sách')
+  await add(user, 'Ôn thi')
+  await user.click(screen.getByLabelText('Đọc sách'))
+  await user.click(screen.getByText('Đã xong'))
+  expect(screen.queryByText('Ôn thi')).toBeNull()
+  expect(screen.getByText('Còn 1 việc')).toBeVisible()
+})
