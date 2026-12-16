@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test'
+
+test.beforeEach(async ({page}) => { await page.goto('/') })
+
+async function add(page, title) {
+  await page.getByLabel('Tên công việc').fill(title)
+  await page.getByRole('button', {name:'Thêm'}).click()
+}
+
+test('Tải lại vẫn còn công việc đã thêm', async ({page}) => {
+  await add(page, 'Nộp báo cáo')
+  await expect(page.getByText('Còn 1 việc')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('Nộp báo cáo')).toBeVisible()
+})
+
+test('Từ chối 101 ký tự, cho phép sửa thành 100', async ({page}) => {
+  await add(page, 'x'.repeat(101))
+  await expect(page.getByRole('alert')).toBeVisible()
+  await add(page, 'x'.repeat(100))
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.getByRole('listitem')).toHaveCount(1)
+})
