@@ -1,65 +1,73 @@
 import { useEffect, useState } from 'react'
 import { createTask, countRemaining, toggleTask, removeTask, filterTasks } from './lib/todo'
 import { loadTasks, saveTasks } from './lib/storage'
+import { Icon, TaskList } from './TaskDashboard'
+import logo from './oralcheck-mark.svg'
+
+const filters = { all: 'Tất cả', active: 'Chưa xong', done: 'Đã xong' }
 
 export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
-  const [title, setTitle] = useState('')
-  const [error, setError] = useState('')
+  const [newTitle, setNewTitle] = useState('')
+  const [addError, setAddError] = useState('')
+  const [filter, setFilter] = useState('all')
   useEffect(() => saveTasks(tasks), [tasks])
 
-  const [filter, setFilter] = useState('all')
+  const remaining = countRemaining(tasks)
+  const completed = tasks.length - remaining
   const visible = filterTasks(tasks, filter)
-  const filters = { all: 'Tất cả', active: 'Chưa xong', done: 'Đã xong' }
 
-  function add(event) {
+  function handleAddTask(event) {
     event.preventDefault()
     try {
-      const task = createTask(title, crypto.randomUUID())
+      const task = createTask(newTitle, crypto.randomUUID(), new Date().toISOString())
       setTasks(list => [...list, task])
-      setTitle('')
-      setError('')
+      setFilter('all')
+      setNewTitle('')
+      setAddError('')
     } catch (err) {
-      setError(err.message)
+      setAddError(err.message)
     }
   }
 
   return (
-    <main>
-      <header><span className="mark" aria-hidden="true">✓</span> SỔ TAY CÁ NHÂN</header>
-      <h1>Danh sách công việc</h1>
-      <form onSubmit={add}>
-        <label htmlFor="task">Tên công việc</label>
-        <div className="entry">
-          <input id="task" value={title} placeholder="Ví dụ: Nộp báo cáo"
-            onChange={e => { setTitle(e.target.value); setError('') }} />
-          <button type="submit">Thêm</button>
+    <>
+      <header>
+        <div className="brand">
+          <img src={logo} alt="" width="40" height="42" />
+          <div><b>AIOralCheck</b><small>Cổng Học tập Sinh viên</small></div>
         </div>
-        {error && <p role="alert">{error}</p>}
-      </form>
-      <div className="tools">
-        <strong role="status">Còn {countRemaining(tasks)} việc</strong>
-        <nav aria-label="Lọc công việc">
-          {Object.entries(filters).map(([key, label]) => (
-            <button key={key} aria-pressed={key === filter}
-              onClick={() => setFilter(key)}>{label}</button>
-          ))}
-        </nav>
-      </div>
-      <ul>
-        {visible.map(task => (
-          <li key={task.id}>
-            <label>
-              <input type="checkbox" checked={task.done}
-                onChange={() => setTasks(list => toggleTask(list, task.id))} />
-              <span>{task.title}</span>
-            </label>
-            <button onClick={() => setTasks(list => removeTask(list, task.id))}>Xóa</button>
-          </li>
-        ))}
-      </ul>
-      {!!tasks.length && !visible.length && <p className="empty">Không có việc nào trong mục này.</p>}
-      {!tasks.length && <p className="empty">Thêm công việc đầu tiên để bắt đầu.</p>}
-    </main>
+      </header>
+      <main>
+        <div className="eyebrow"><Icon name="book" /> Công việc cá nhân</div>
+        <h1>Danh sách công việc</h1>
+        <form onSubmit={handleAddTask}>
+          <label htmlFor="new-task-input">Tên công việc</label>
+          <div className="entry">
+            <input id="new-task-input" type="text" value={newTitle}
+              onChange={event => { setNewTitle(event.target.value); if (addError) setAddError('') }}
+              placeholder="Ví dụ: Ôn vấn đáp" />
+            <button type="submit"><Icon name="plus" />Thêm</button>
+          </div>
+          {addError && <p role="alert">{addError}</p>}
+        </form>
+        <div className="tools">
+          <nav aria-label="Lọc công việc">
+            {Object.entries(filters).map(([key, label]) => (
+              <button key={key} aria-pressed={key === filter}
+                onClick={() => setFilter(key)}>{label}</button>
+            ))}
+          </nav>
+          <strong role="status">Còn {remaining} việc</strong>
+        </div>
+        <TaskList tasks={visible} total={tasks.length}
+          handleToggleTask={task => setTasks(list => toggleTask(list, task.id))}
+          handleDeleteTask={task => setTasks(list => removeTask(list, task.id))} />
+        {!!tasks.length && <footer>
+          <span>Đã hoàn thành {completed}/{tasks.length} việc</span>
+          <progress aria-label="Tiến độ công việc" max={tasks.length} value={completed} />
+        </footer>}
+      </main>
+    </>
   )
 }

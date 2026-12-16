@@ -57,3 +57,11 @@ it('Bộ đếm vẫn tính trên toàn danh sách khi lọc', async () => {
   expect(screen.queryByText('Ôn thi')).toBeNull()
   expect(screen.getByText('Còn 1 việc')).toBeVisible()
 })
+
+it('Giữ việc cũ và hiển thị trạng thái theo mẫu AI OralCheck', () => {
+  localStorage.setItem('todos', JSON.stringify([{ id: 'old', title: 'Ôn vấn đáp', done: true }]))
+  render(<App />)
+  expect(screen.getByRole('checkbox', {name:'Ôn vấn đáp'})).toBeChecked()
+  expect(screen.getByText('Đã hoàn thành')).toBeVisible()
+  expect(screen.getByText('Còn 0 việc')).toBeVisible()
+})

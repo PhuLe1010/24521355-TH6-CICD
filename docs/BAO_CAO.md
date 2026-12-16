@@ -10,6 +10,10 @@
 
 ## Phần 1. Website Todo và kiểm thử
 
+Bài này chuyển mục **Công việc cá nhân** của đồ án nhóm [AI OralCheck](https://github.com/HuanPham157/AI-Oral) sang Vite + React. [TaskDashboard.jsx](../src/TaskDashboard.jsx) dùng lại biểu tượng, cách trình bày từng việc, trạng thái và ngày tạo từ [TaskDashboard.tsx](https://github.com/HuanPham157/AI-Oral/blob/main/src/components/TaskDashboard.tsx). Phần đầu trang dùng logo của đồ án và tên cổng sinh viên. Mã chuyển thể được phân phối kèm [giấy phép MIT](../LICENSE) của dự án gốc.
+
+Mỗi việc dùng các trường id, title, is_done và created_at như trong đồ án. Bản thực hành lưu dữ liệu trên trình duyệt thay cho Supabase và giảm giới hạn tên từ 120 xuống 100 ký tự theo đề. Khi đọc dữ liệu Todo cũ, ứng dụng chuyển trạng thái done sang is_done.
+
 Ứng dụng Vite + React quản lý công việc trên trình duyệt. Người dùng nhập tên dài từ 1 đến 100 ký tự sau khi bỏ khoảng trắng ở hai đầu. Mỗi việc có checkbox mang tên việc và nút Xóa. Ba bộ lọc chỉ thay đổi danh sách hiển thị. Dòng “Còn N việc” luôn đếm toàn bộ công việc chưa hoàn thành. Khóa `todos` trong localStorage giữ danh sách và trạng thái sau khi tải lại.
 
 ![Ứng dụng Todo chạy trên máy](images/todo.png)
@@ -17,10 +21,10 @@
 | Mức kiểm thử | Tệp | Kết quả | Nội dung |
 |---|---|---:|---|
 | Unit | [todo.test.js](../src/lib/todo.test.js) | 11/11 | Biên 0, 1, 100, 101 ký tự, khoảng trắng, đếm, đảo trạng thái, xóa và lọc |
-| Giao diện | [App.test.jsx](../src/App.test.jsx) | 6/6 | Nhập liệu, báo lỗi, checkbox, bộ đếm, nút xóa và bộ lọc |
-| E2E | [todo.spec.js](../e2e/todo.spec.js) | 6/6 | Chromium kiểm tra thêm, hoàn thành, lọc, xóa, tải lại và tiêu đề |
+| Giao diện | [App.test.jsx](../src/App.test.jsx) | 7/7 | Nhập liệu, báo lỗi, checkbox, bộ đếm, nút xóa, bộ lọc và dữ liệu cũ |
+| E2E | [todo.spec.js](../e2e/todo.spec.js) | 6/6 | Chromium kiểm tra thêm, hoàn thành, lọc, xóa, tải lại, ngày tạo và trạng thái |
 
-**Kết quả trên máy** — 23/23 ca đạt trên phiên bản có tiêu đề mới, build thành công. Phiên bản trước khi đổi tiêu đề có 5 ca E2E. Ca thứ 6 kiểm tra tiêu đề trên tab và trang. Các ảnh nền tối được kết xuất từ đầu ra thực tế của lệnh.
+**Kết quả trên máy** — 24/24 ca đạt trên bản chuyển thể AI OralCheck, build thành công. Các ảnh nền tối được kết xuất từ đầu ra thực tế của lệnh.
 
 ![npm test](images/unit.png)
 
@@ -74,7 +78,7 @@ Các ảnh nền tối dưới đây được kết xuất từ dữ liệu tr�
 
 ## Phần 4. Triển khai Vercel
 
-Nhánh feature/tieu-de đổi tiêu đề trên tab và trên trang từ “Danh sách công việc” thành “Việc hôm nay”. Bản Preview dùng để kiểm tra thay đổi trước khi merge vào main. Bản Production phục vụ người dùng sau khi Vercel triển khai main.
+Thay đổi dự kiến trên nhánh feature/tieu-de là đổi tiêu đề trên tab và trên trang từ “Danh sách công việc” thành “Việc hôm nay”. Bản Preview dùng để kiểm tra thay đổi trước khi merge vào main. Bản Production phục vụ người dùng sau khi Vercel triển khai main.
 
 | Minh chứng | Trạng thái |
 |---|---|

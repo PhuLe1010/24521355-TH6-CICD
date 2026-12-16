@@ -7,19 +7,19 @@ it.each(['', '   ', 'a'.repeat(101)])('Từ chối tên không hợp lệ, mẫu
 
 it.each([1, 100])('Chấp nhận %i ký tự sau khi bỏ khoảng trắng', length => {
   const title = 'a'.repeat(length)
-  expect(createTask('  ' + title + '  ', 7)).toEqual({ title, id: 7, done: false })
+  expect(createTask('  ' + title + '  ', 7)).toEqual({ title, id: 7, is_done: false })
 })
 
 it('Chỉ đếm công việc chưa hoàn thành', () => {
   expect(countRemaining([])).toBe(0)
-  expect(countRemaining([createTask('Đọc'), {done: true}])).toBe(1)
+  expect(countRemaining([createTask('Đọc'), {is_done: true}])).toBe(1)
 })
 
 it('Đảo trạng thái đúng ID, không sửa dữ liệu ban đầu', () => {
   const original = [createTask('Đọc', 1), createTask('Đọc', 2)]
   const result = toggleTask(original, 2)
-  expect(result.map(t => t.done)).toEqual([false, true])
-  expect(original[1].done).toBe(false)
+  expect(result.map(t => t.is_done)).toEqual([false, true])
+  expect(original[1].is_done).toBe(false)
   expect(toggleTask(result, 2)).toEqual(original)
 })
 

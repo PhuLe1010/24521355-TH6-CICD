@@ -55,3 +55,15 @@ test('Thêm, hoàn thành rồi chuyển giữa cả ba bộ lọc', async ({pag
   await expect(page.getByRole('checkbox')).toHaveCount(2)
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 })
+
+test('Công việc cá nhân lưu ngày tạo và trạng thái của AI OralCheck', async ({page}) => {
+  await expect(page.getByText('AIOralCheck')).toBeVisible()
+  await add(page, 'Luyện trả lời vấn đáp')
+  await page.getByLabel('Luyện trả lời vấn đáp').check()
+  await page.reload()
+  await expect(page.getByText('Đã hoàn thành', {exact:true})).toBeVisible()
+  await expect(page.getByText(/^Tạo ngày/)).toBeVisible()
+  const [task] = await page.evaluate(() => JSON.parse(localStorage.getItem('todos')))
+  expect(task.is_done).toBe(true)
+  expect(Number.isFinite(Date.parse(task.created_at))).toBe(true)
+})
