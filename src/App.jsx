@@ -27,7 +27,7 @@ export default function App() {
   return (
     <main>
       <header><span className="mark" aria-hidden="true">✓</span> SỔ TAY CÁ NHÂN</header>
-      <h1>Danh sách công việc</h1>
+      <h1>Việc hôm nay</h1>
       <form onSubmit={add}>
         <label htmlFor="task">Tên công việc</label>
         <div className="entry">

@@ -55,3 +55,8 @@ test('Thêm, hoàn thành rồi chuyển giữa cả ba bộ lọc', async ({pag
   await expect(page.getByRole('checkbox')).toHaveCount(2)
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
 })
+
+test('Tiêu đề bản mới hiển thị trên tab và trang', async ({page}) => {
+  await expect(page).toHaveTitle('Việc hôm nay')
+  await expect(page.getByRole('heading', {name:'Việc hôm nay'})).toBeVisible()
+})
