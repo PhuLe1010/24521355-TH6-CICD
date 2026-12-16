@@ -58,7 +58,7 @@ export default function App() {
           </li>
         ))}
       </ul>
-      {!!tasks.length && !visible.length && <p className="empty">Không có việc nào trong mục này.</p> 
+      {!!tasks.length && !visible.length && <p className="empty">Không có việc nào trong mục này.</p>}
       {!tasks.length && <p className="empty">Thêm công việc đầu tiên để bắt đầu.</p>}
     </main>
   )
