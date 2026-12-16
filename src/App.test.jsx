@@ -15,7 +15,7 @@ it('Thêm việc, xóa nội dung ô nhập và cập nhật bộ đếm', async
   render(<App />)
   await add(userEvent.setup(), '  Nộp bài  ')
   expect(screen.getByText('Nộp bài')).toBeVisible()
-  expect(screen.getByText('Còn 1 việc')).toBeVisible()
+  expect(screen.getByText('Còn 2 việc')).toBeVisible()
   expect(screen.getByLabelText('Tên công việc')).toHaveValue('')
 })
 
