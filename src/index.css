@@ -1,28 +1,52 @@
 * { box-sizing: border-box }
-body { margin: 0; min-height: 100vh; padding: 9vh 16px; background: #eef3f1; color: #18352f; font: 16px/1.5 "Segoe UI", Arial, sans-serif }
-main { max-width: 680px; margin: auto; background: white; padding: clamp(20px,5vw,44px); border: 1px solid #dbe5e2; border-radius: 24px; box-shadow: 0 14px 44px #12382e0c }
-header { display:flex; align-items:center; gap:12px; font-weight:700; font-size:12px; letter-spacing:2px; color:#156553 }
-.mark { background:#146451; color:white; font-size:22px; text-align:center; width:34px; border-radius:11px }
-h1 { font-size:clamp(28px,5vw,38px); line-height:1.2; letter-spacing:-1px; margin:22px 0 32px }
-form label { font-weight:600 }
-.entry,.tools,li,li label,nav { display:flex; align-items:center; gap:10px }
+body { margin:0; background:#f8f9fb; color:#17181c; font:16px/1.5 "Segoe UI",Arial,sans-serif }
+header { background:#fff; border-bottom:1px solid #e6e6e6 }
+.brand, main { width:min(800px,92%); margin:auto }
+.brand { display:flex; align-items:center; gap:12px; padding:17px 0; line-height:1.25 }
+.brand b { font-size:19px; letter-spacing:-.6px }
+small { display:block; margin-top:3px; color:#646772 }
+main { padding:clamp(28px,5vw,58px) 0 }
+.eyebrow, .entry, .tools, nav, button, li, .meta, footer { display:flex; align-items:center; gap:9px }
+.eyebrow { color:#5446bb; font-size:14px; font-weight:600 }
+h1 { margin:6px 0 26px; letter-spacing:-1px; font-size:clamp(27px,4vw,38px); line-height:1.2 }
+form,li,.empty { border:1px solid #e2e2e2; background:white; border-radius:14px }
+form { padding:22px; box-shadow:0 3px 8px #16183304 }
+form label { font-weight:600; font-size:14px }
 .entry { margin-top:8px }
-input,button { font:inherit; border-radius:10px; padding:11px 15px }
-#task { flex:1; min-width:0; border:1px solid #aabcb8 }
-button { background:#146451; color:white; font-weight:600; border:0; cursor:pointer }
-button:hover { filter:brightness(.91) }
-:focus-visible { outline:3px solid #418ac2; outline-offset:2px }
-.tools,li { justify-content:space-between }
-.tools { flex-wrap:wrap; margin:32px 0 14px }
-nav { gap:2px; background:#f0f5f3; padding:3px; border-radius:11px }
-nav button,li button { background:transparent; color:#445e58; font-size:14px; padding:7px 10px }
-nav [aria-pressed=true] { background:#fff; box-shadow:0 1px 4px #27433e22; color:#105a4a }
-ul { list-style:none; padding:0; margin:0 }
-li { padding:14px 0; border-top:1px solid #e2ebe8; overflow-wrap:anywhere }
-li label { cursor:pointer; min-width:0 }
-li button,[role=alert] { color:#ae322d }
-li button:hover { background:#fff0eb }
-input[type=checkbox] { width:20px; height:20px; accent-color:#146451; flex-shrink:0 }
-input:checked + span { color:#60746f; text-decoration:line-through }
-.empty { background:#f6f9f8; border-radius:12px; padding:34px 15px; text-align:center; color:#536e66; margin-bottom:0 }
-@media(max-width:420px){ nav button { padding:7px } }
+input,button { font:inherit; border-radius:9px; padding:12px 14px }
+input[type=text] { flex:1; min-width:0; border:1px solid #d9dadd; background:#fafafa }
+button { background:#151617; color:white; font-weight:600; border:0; cursor:pointer; font-size:15px; padding-inline:20px }
+button:hover { background:#36383c }
+:focus-visible { outline:3px solid #7770ff; outline-offset:2px }
+.tools, footer { justify-content:space-between; flex-wrap:wrap; color:#595c67; font-size:14px }
+.tools { margin:28px 0 14px }
+nav { gap:3px; background:#ebecef; padding:4px; border-radius:11px }
+nav button,li button { background:transparent; color:#52555e; font-size:14px; padding:8px 14px }
+nav button:hover { background:#f6f6fa }
+nav [aria-pressed=true] { background:white; box-shadow:0 1px 4px #191a2421; color:#151617 }
+ul { list-style:none; padding:0; margin:0; display:grid; gap:10px }
+li { padding:18px; gap:14px }
+li label { cursor:pointer; font-weight:600; overflow-wrap:anywhere }
+.details { min-width:0; flex:1 }
+.meta { flex-wrap:wrap; gap:4px 16px; font-size:13px; color:#686b74; margin-top:5px }
+li button:hover { background:#fff1f0; color:#b42318 }
+input[type=checkbox] { margin:4px 0; align-self:flex-start; cursor:pointer; width:19px; height:19px; accent-color:#19191d; flex-shrink:0 }
+input:checked + .details label { color:#696b74; text-decoration:line-through }
+input:checked + .details .meta span:first-child { color:#087b48 }
+.empty { padding:46px 16px; border-style:dashed; text-align:center; color:#686b74 }
+.empty svg { width:34px; height:34px; color:#7164d9 }
+h2 { margin:8px 0 3px; font-size:18px; color:#222329 }
+p { margin:0; font-size:14px }
+[role=alert] { color:#b42318; margin-top:10px }
+footer { margin-top:20px }
+progress { width:140px; height:9px; accent-color:#6759cd }
+@media(max-width:520px) {
+  form, li { padding:14px }
+  .entry button,nav button { padding-inline:10px }
+  .entry button svg { display:none }
+  .tools { margin-top:18px }
+  li { gap:10px }
+  li button { padding:8px; gap:4px }
+  .meta { font-size:12px }
+  progress { flex:1 }
+}
